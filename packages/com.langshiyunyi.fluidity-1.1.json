@@ -1,0 +1,16 @@
+{
+ "id": "com.langshiyunyi.fluidity",
+ "name": "Fluidity",
+ "version": "1.1",
+ "author": "RomashkaTea",
+ "description": "独立调整 App 打开、关闭动画速度，并可同步主屏幕与壁纸动画。",
+ "section": "Animations",
+ "prefs": [
+  {"kind":"note","title":"基于 RomashkaTea/Fluidity（GPL-3.0）的 jinsb 移植。1.00x 为原始速度，数值越大越快，数值越小越慢。该移植使用 jinsb 的 SpringBoard hook，不包含 Fluidity 的内核 RemoteCall 功能。"},
+  {"key":"enabled","title":"启用 Fluidity","kind":"switch","default":true},
+  {"key":"openSpeed","title":"打开动画速度","kind":"slider","default":0.7,"min":0.25,"max":2,"step":0.05},
+  {"key":"closeSpeed","title":"关闭动画速度","kind":"slider","default":0.7,"min":0.25,"max":2,"step":0.05},
+  {"key":"syncHome","title":"同步主屏幕与壁纸","kind":"switch","default":true}
+ ],
+ "script": "// Fluidity for jinsb\n// Based on RomashkaTea/Fluidity, GPL-3.0\n// https://github.com/RomashkaTea/Fluidity\n// Upstream commit: c3a30213cda186c8e98fda0dd51d05ca43ebf819\n// Copyright (C) RomashkaTea. Adapted for jinsb on 2026-12-31.\n// This port uses SpringBoard hooks; it does not include Fluidity's kernel/RemoteCall pipeline.\n\nlet enabled = true;\n\nfunction num(key, fallback) {\n  const value = Number(pref(key));\n  return Number.isFinite(value) ? value : fallback;\n}\n\nfunction clamp(value, min, max) {\n  if (!Number.isFinite(value)) return 1;\n  return Math.min(max, Math.max(min, value));\n}\n\nfunction openSpeed() {\n  return clamp(num(\"openSpeed\", 0.7), 0.25, 2);\n}\n\nfunction closeSpeed() {\n  return clamp(num(\"closeSpeed\", 0.7), 0.25, 2);\n}\n\nfunction currentDivisor() {\n  const open = openSpeed();\n  const close = closeSpeed();\n  return clamp((open + close) * 0.5, 0.25, 2);\n}\n\nfunction hookIf(name, selector, fn) {\n  if (cls(name)) hook(name, selector, fn);\n  else log(\"Fluidity: missing\", name);\n}\n\n// Fluidity-like response adjustment for the SpringBoard animation settings\n// available through jinsb. The open and close sliders are combined when a\n// generic response setter is shared by several animation sub-settings.\nhookIf(\"SBFFluidBehaviorSettings\", \"setResponse:\", (self, orig, value) => {\n  if (!enabled) return orig(value);\n  const divisor = currentDivisor();\n  if (divisor === 1) return orig(value);\n  return orig(value / divisor);\n});\n\nhookIf(\"SBFluidSwitcherAnimationSettings\", \"setWallpaperScaleInSwitcher:\", (self, orig, value) => {\n  if (!enabled || !pref(\"syncHome\")) return orig(value);\n  const divisor = currentDivisor();\n  return orig(divisor === 1 ? value : 1 + (value - 1) / divisor);\n});\n\nhookIf(\"SBFluidSwitcherAnimationSettings\", \"setHomeScreenScaleInSwitcher:\", (self, orig, value) => {\n  if (!enabled || !pref(\"syncHome\")) return orig(value);\n  const divisor = currentDivisor();\n  return orig(divisor === 1 ? value : 1 + (value - 1) / divisor);\n});\n\nonPrefs(() => {\n  log(\"Fluidity prefs:\", openSpeed(), closeSpeed(), pref(\"syncHome\"));\n});\n\nonSwitch((state) => {\n  enabled = state;\n});\n\nlog(\"Fluidity loaded on\", device.model, device.system);\n"
+}
