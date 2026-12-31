@@ -1,16 +1,16 @@
 {
  "name": "大飞 jinsb",
- "description": "Fluidity：独立调整 App 打开、关闭动画速度，并同步主屏幕与壁纸动画。",
+ "description": "SpringBoard 动画调节：App 开关、回弹、文件夹、锁屏和多任务效果。",
  "packages": [
   {
    "id": "com.langshiyunyi.fluidity",
    "name": "Fluidity",
-   "version": "1.1",
+   "version": "1.3",
    "author": "RomashkaTea",
    "description": "独立调整 App 打开、关闭动画速度，并可同步主屏幕与壁纸动画。",
    "section": "Animations",
-   "file": "packages/com.langshiyunyi.fluidity-1.1.json",
-   "sha256": "10456c07a3c3c69bde2de4d7ad2f4819438b3fb60974a7e22c66028f507d4db0"
+   "file": "packages/com.langshiyunyi.fluidity-1.3.json",
+   "sha256": "6f1e56798c3b8b47dcdce0316683e138df884a8749b9d4fb1091d88488a28fc5"
   }
  ]
 }

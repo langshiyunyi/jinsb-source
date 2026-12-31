@@ -1,6 +1,8 @@
-Fluidity for jinsb
-Copyright (C) RomashkaTea
+Fluidity and Speedster SpringBoard hooks for jinsb
+Copyright (C) RomashkaTea; Copyright (C) Hoangdus
 Adapted 2026-12-31 for the jinsb source format.
 
 This program is free software under the GNU General Public License version 3.
-Original project and full license: https://github.com/RomashkaTea/Fluidity
+Original projects and licenses:
+https://github.com/RomashkaTea/Fluidity
+https://github.com/Hoangdus/Speedster
