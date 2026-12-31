@@ -4,10 +4,11 @@
 
 https://raw.githubusercontent.com/langshiyunyi/jinsb-source/main/repo.json
 
-## Speedster
+## Fluidity
 
-加快主屏幕动画。由 Hoangdus/Speedster（GPL-3.0）改写给 jinsb 用。
-原项目：https://github.com/Hoangdus/Speedster
+独立调整 App 打开、关闭动画速度，并可同步主屏幕与壁纸动画。
+移植自 RomashkaTea/Fluidity（GPL-3.0）。
+原项目：https://github.com/RomashkaTea/Fluidity
 
-jinsb 只注入 SpringBoard，原版里「应用内部动画」没有移植。
+jinsb 移植使用 SpringBoard hook，不包含原项目的内核 RemoteCall 和机型/固件解析功能。
 改动日期：2026-12-31。

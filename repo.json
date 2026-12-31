@@ -1,16 +1,16 @@
 {
  "name": "大飞 jinsb",
- "description": "Speedster：加快主屏幕动画。移植自 Hoangdus/Speedster（GPL-3.0）。",
+ "description": "Fluidity：独立调整 App 打开、关闭动画速度，并同步主屏幕与壁纸动画。",
  "packages": [
   {
-   "id": "com.langshiyunyi.speedster",
-   "name": "Speedster",
-   "version": "1.0",
-   "author": "hoangdus",
-   "description": "加快打开 App、文件夹和多任务动画。移植自 Hoangdus/Speedster，只作用于主屏幕。",
+   "id": "com.langshiyunyi.fluidity",
+   "name": "Fluidity",
+   "version": "1.1",
+   "author": "RomashkaTea",
+   "description": "独立调整 App 打开、关闭动画速度，并可同步主屏幕与壁纸动画。",
    "section": "Animations",
-   "file": "packages/com.langshiyunyi.speedster-1.0.json",
-   "sha256": "74acf9e71e6bb42f5cccb0d28bf2bfd74b403bb01976fd608d6f92937a50b30e"
+   "file": "packages/com.langshiyunyi.fluidity-1.1.json",
+   "sha256": "10456c07a3c3c69bde2de4d7ad2f4819438b3fb60974a7e22c66028f507d4db0"
   }
  ]
 }
